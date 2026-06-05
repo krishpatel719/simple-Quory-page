@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quory | Modern Feed</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/posts" class="brand">Quory<span>.</span></a>
+        <div class="nav-links">
+            <a href="/posts/new" class="btn btn-primary">Create Post</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-title">Recent Posts</h1>
+        </div>
+
+        <% if(posts.length === 0) { %>
+            <div class="empty-state">
+                <h3>No posts yet</h3>
+                <p>Be the first to share something with the community!</p>
+                <br>
+                <a href="/posts/new" class="btn btn-primary">Create Post</a>
+            </div>
+        <% } else { %>
+            <% for(let post of posts) { %>
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="avatar"><%= post.username.charAt(0).toUpperCase() %></div>
+                        <div class="user-info">
+                            <div class="username">@<%= post.username %></div>
+                            <div class="post-id">ID: <%= post.id.substring(0, 8) %>...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-content">
+                        <%= post.content %>
+                    </div>
+                    
+                    <div class="post-actions">
+                        <a href="/posts/<%= post.id %>" class="btn btn-outline btn-small">View Details</a>
+                        <a href="/posts/<%= post.id %>/edit" class="btn btn-outline btn-small">Edit</a>
+                        <form method="post" action="/posts/<%= post.id %>?_method=DELETE" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            <% } %>
+        <% } %>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Quory Platform. All rights reserved.</p>
+    </footer>
+</body>
+</html>

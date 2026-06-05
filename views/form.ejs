@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quory | Create Post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/posts" class="brand">Quory<span>.</span></a>
+        <div class="nav-links">
+            <a href="/posts" class="btn btn-outline btn-small">Back to Feed</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-title">Create a Post</h1>
+        </div>
+
+        <div class="form-container">
+            <form method="post" action="/posts">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="e.g. krish_patel" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="content" class="form-label">What's on your mind?</label>
+                    <textarea id="content" name="content" class="form-control" placeholder="Share your thoughts..." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Publish Post</button>
+                    <a href="/posts" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Quory Platform. All rights reserved.</p>
+    </footer>
+</body>
+</html>

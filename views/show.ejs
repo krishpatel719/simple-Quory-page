@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quory | Post Details</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/posts" class="brand">Quory<span>.</span></a>
+        <div class="nav-links">
+            <a href="/posts" class="btn btn-outline btn-small">Back to Feed</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-title">Post Details</h1>
+        </div>
+
+        <div class="post-card" style="padding: 2.5rem;">
+            <div class="post-header" style="margin-bottom: 1.5rem;">
+                <div class="avatar" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                    <%= post.username.charAt(0).toUpperCase() %>
+                </div>
+                <div class="user-info">
+                    <div class="username" style="font-size: 1.25rem;">@<%= post.username %></div>
+                    <div class="post-id">Full ID: <%= post.id %></div>
+                </div>
+            </div>
+            
+            <div class="post-content" style="font-size: 1.2rem; line-height: 1.8;">
+                <%= post.content %>
+            </div>
+            
+            <div class="post-actions" style="margin-top: 2rem;">
+                <a href="/posts/<%= post.id %>/edit" class="btn btn-primary">Edit Post</a>
+                <form method="post" action="/posts/<%= post.id %>?_method=DELETE" style="display:inline;">
+                    <button type="submit" class="btn btn-danger">Delete Post</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Quory Platform. All rights reserved.</p>
+    </footer>
+</body>
+</html>
